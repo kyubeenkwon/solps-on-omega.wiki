@@ -45,8 +45,15 @@ Differences:
 
 - 
 
-## How to use SOLPS-ITER v.3.2.1 Wide Grid on Omega - To be released soon
-You can use the `wg_workflow` branch, which is several months old, but it will remain stable with no development until the 3.2.1 release supersedes it.
+## How to use SOLPS-ITER v.3.2.1 Wide Grid on Omega
+1. Load the public v.3.2.1 distribution on Omega
+```tcsh
+tcsh
+cd /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_wg-release_apr2026
+source setup.csh
+```
+
+You can use the `wg_workflow` branch, which is several months old, but it will remain stable with no development until the 3.2.1 release supersedes it. - Now 3.2.1. has been released
 ```
 tcsh
 cd /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_wg_workflow_nov2025
