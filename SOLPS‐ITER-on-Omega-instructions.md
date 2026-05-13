@@ -1,9 +1,9 @@
 # SOLPS-ITER on Omega
-This wiki documents how to use the central SOLPS-ITER installation on the Omega cluster at General Atomics.  
+This wiki is intended to provide guidance on the central SOLPS-ITER installations on the Omega cluster at General Atomics.  
 Please get in touch with kwonk@fusion.gat.com if you have any comments to improve this wiki for everyone or need help.
 
 # User guideline
-Please note that the GA CSS team has set up the `solps_iter` module on Omega very well. The instructions below are for using the new master version v.3.0.10 released on April 3, 2026. Most of the libraries used to compile v.3.0.10, except GKS and MSCL, are from the CSS installation.
+Please note that the `solps_iter` module on Omega is set up by the CSS team. The instructions below are for using the new master version v.3.0.10 released on April 3, 2026. Most of the libraries used to compile v.3.0.10, except GKS and MSCL, are from the CSS installation.
 - The SOLPS-ITER code package is now distributed via [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER), rather than the [IO GIT](http://git.iter.org/) repository anymore.
 - Please note that only the AMNS-ADAS Git repository at ITER will provide data files that are not yet open-source, but available through IMAS Access Request.
 - The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
@@ -12,6 +12,15 @@ Please note that the GA CSS team has set up the `solps_iter` module on Omega ver
 - Please refer to 1.6 Using a central installation in SOLPS-ITER User Manual for details.
 - 
 
+## Codes using a central installation
+List of SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/SOLPS-ITER/public_code`.
+| Code version | Source | Branch name | Status | Remarks |
+|-------|-------|-------|-------|-------|
+| solps-iter_3.0.9_aug2025 |  |  |  |  |
+| **solps-iter_3.0.10_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master |  |  |
+| solps-iter_3.1.2_apr2026 |  |  |  |  |
+| solps-iter_wg_workflow_nov2025 |  |  |  |  |
+| **solps-iter_wg-release_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release |  |  |
 
 ## How to use SOLPS-ITER v.3.0.10 on Omega
 1. Load the public v.3.0.10 distribution on Omega
