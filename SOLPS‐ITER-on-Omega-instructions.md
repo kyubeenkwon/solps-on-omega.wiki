@@ -9,7 +9,7 @@ List of SOLPS-ITER codes using a central installation, except `solps-iter_wg_wor
 | **solps-iter_3.0.10_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-05-15) | Latest structured code (5-point stencil) |
 | solps-iter_3.1.2_apr2026 | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | release/3.1.2 | ✅ (2026-05-15) | Latest structured code (9-point stencil) |
 | solps-iter_wg_workflow_nov2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | feature/wg_workflow | ✅ (2026-04-15) | Outdated but stable branch until it is superseded by the 3.2.1 release |
-| **solps-iter_3.2.1_WG_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-05-15) | Latest Wide Grids code |
+| **solps-iter_3.2.1_WG_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-05-17) | Latest Wide Grids code |
 
 - The SOLPS-ITER code package is now distributed via [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER), rather than the [SOLPS-ITER GIT](https://git.iter.org/projects/BND/repos/solps-iter) repository.
   - The new master version v. 3.0.10 (5-point stencil) and 3.1.2 (9-point stencil) are released with the first open-source distribution on [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) on April 3, 2026.
@@ -17,6 +17,8 @@ List of SOLPS-ITER codes using a central installation, except `solps-iter_wg_wor
 - The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
 - It is recommended to have installed v.1.2.5 of the MSCL library compiled with the same compiler as the SOLPS-ITER code components.
 - Please refer to 1.6 Using a central installation in SOLPS-ITER User Manual for details.
+- A large part of the changes in v.3.2.1 mirror similar ones done in the 3.0.10 structured code version
+- All codes are installed at once, ~30 mins for the structured codes and ~1 hour for the Wide Grids code.
 
 ## How to use SOLPS-ITER v.3.0.10 on Omega
 1. Load the public v.3.0.10 distribution on Omega
