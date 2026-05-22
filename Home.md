@@ -1,7 +1,7 @@
 These wiki pages are intended to support SOLPS-ITER code users on the Omega cluster at General Atomics. 
 If you would like to contribute to these wiki pages for everyone, please get in touch with kwonk@fusion.gat.com.
 
-## Code list and status
+# SOLPS-ITER codes on Omega
 SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/SOLPS-ITER/public_code`:
 | Code | Source | Branch | Status (Compiled date) | Remarks |
 |-------|-------|-------|-------|-------|
@@ -12,8 +12,8 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
 | **solps-iter_3.2.1_WG_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-05-17) | Latest Wide Grids code |
 
 - The SOLPS-ITER code package is now distributed via [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER), rather than the [SOLPS-ITER GIT](https://git.iter.org/projects/BND/repos/solps-iter) repository.
-  - The new master version 3.0.10 and 3.1.2 are released with the first open-source distribution on [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) on April 3, 2026.
-  - The new Wide Grids code version 3.2.1 is released with the first open-source distribution on [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) on April 27, 2026.
+  - The new 3.0.10 master and 3.1.2 versions were released with the first open-source distribution on April 3, 2026.
+  - The new 3.2.1 Wide Grids code version was released with the first open-source distribution on April 27, 2026.
   - The new code versions contain lots of bug fixes, new documentation, updates to the SOLPS-ITER Manual and configuration files, code clean-up, and output clarification/prettifying improvements, as reported/requested since the last release of the 3.0.9e and 3.1.1e versions.
 - Please note that only the AMNS-ADAS Git repository at ITER will provide data files that are not yet open-source, but available through IMAS Access Request.
 - The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
@@ -22,10 +22,14 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
   - The listed codes do not have the SOLPS-ITER and Eirene manuals in the `$SOLPSTOP/doc` folder
 
 # How to start
+Request to be added to the `solps-iter` Linux group on Omega.
+
 ## Setup for central installation
-Set your own SOLPS run folder `${SOLPS_USER_DIR}`, which will be your `${SOLPSWORK}`
+If you want to set your own SOLPS run folder `${SOLPS_USER_DIR}`, which will be your `${SOLPSWORK}`
+- The default SOLPS-ITER run folder `${SOLPS_USER_DIR}` is set to `/fusion/projects/solps-results/${USER}`.
 ```tcsh
-setenv SOLPS_USER_DIR 
+
+setenv SOLPS_USER_DIR ${ANYWHERE_YOU_WANT_TO_RUN_SOLPS}
 ```
 
 
@@ -41,8 +45,13 @@ This will:
 - Set and confirm DEVICE: `echo "Current DEVICE is: ${DEVICE}"`
 
 ### Getting a case restarted with v.3.0.10
-Please refer to [SOLPS-ITER v. 3.0.10 Release Notes](https://confluence.iter.org/spaces/IMP/pages/904463613/SOLPS-ITER+v.+3.0.10+and+3.1.2+Release+Notes#)
-
+Because of the various code changes and bug fixes implemented in this new version, users should expect some slight changes to their solutions.
+Of course, to facilitate converting older cases or building new cases from scratch, the Uinp, b2yt, and b2sxdr programs have been modified to produce input files already compatible with version 3.0.10, which should not preclude a visual inspection of all relevant input files, as is best practice.
+Please refer to [SOLPS-ITER v. 3.0.10 Release Notes](https://confluence.iter.org/spaces/IMP/pages/904463613/SOLPS-ITER+v.+3.0.10+and+3.1.2+Release+Notes#) for the details.
+- If running an existing 3.0.9 case, continuation of this case with the 3.0.10 version should be possible without any special additional preparations (except checking the ENEPAR setting for BCs with BCENE=15), although it is recommended to correct the input files following the information given above or run a b2yt conversion step to apply all automated corrections
+- If you are restarting a case from input files created using code from before November 2019, you should delete the existing fort.1[0-5] files as there was an internal change in Eirene that has modified the content of these files.
+- If you were previously using NetCDF3, you may not be able to append to your older *.nc files and would then need to delete/rename them.
+- To take advantage of the new NetCDF quantities that can now be saved in b2time.nc and associated files, the older files should not be carried over (otherwise only the previously defined quantities will be saved), or the time history should be reset by giving the b2mndr_stim switch in b2mn.dat a positive or zero value.
 
 ## SOLPS-ITER v.3.2.1 Wide Grids
 1. Load the public v.3.2.1 distribution on Omega
