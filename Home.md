@@ -21,10 +21,12 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
   - Codes are compiled using environments and libraries from the CSS installations, but GKS, GR, and MSCL, since MSCL is recommended to be installed as v.1.2.5 compiled with the same compiler as the SOLPS-ITER code components.
   - The listed codes do not have the SOLPS-ITER and Eirene manuals in the `$SOLPSTOP/doc` folder
 
-# How to start
-Request to be added to the `solps-iter` Linux group on Omega.
+## Why central installation?
 
-## Setup for central installation
+# How to start
+## Requirements
+1. Request to be added to the `solps-iter` Linux group on Omega.
+Central SOLPS installation requires users to have their own  
 If you want to set your own SOLPS run folder `${SOLPS_USER_DIR}`, which will be your `${SOLPSWORK}`
 - The default SOLPS-ITER run folder `${SOLPS_USER_DIR}` is set to `/fusion/projects/solps-results/${USER}`.
 ```tcsh
