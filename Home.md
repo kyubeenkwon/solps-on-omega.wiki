@@ -1,9 +1,9 @@
-These wiki pages are intended to support SOLPS-ITER code users on the Omega cluster at General Atomics. 
-If you would like to contribute to these wiki pages for everyone, please get in touch with kwonk@fusion.gat.com.
+These wiki pages are intended to support SOLPS-ITER code users using a central installation on the Omega cluster at General Atomics. 
+If you would like to contribute to these wiki pages for everyone, please get in touch with KyuBeen (kwonk@fusion.gat.com).
 
 # SOLPS-ITER codes on Omega
 SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/SOLPS-ITER/public_code`:
-| Code | Source | Branch | Status (Compiled date) | Remarks |
+| Code | Source | Branch | Status (Compiled date) | Notes |
 |-------|-------|-------|-------|-------|
 | solps-iter_3.0.9_aug2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | master | ✅ (2026-05-19) | The last 3.0.9 master version |
 | **solps-iter_3.0.10_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-05-18) | Latest structured code (5-point stencil) - The reference code version |
@@ -17,33 +17,45 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
   - The new code versions contain lots of bug fixes, new documentation, updates to the SOLPS-ITER Manual and configuration files, code clean-up, and output clarification/prettifying improvements, as reported/requested since the last release of the 3.0.9e and 3.1.1e versions.
 - Please note that only the AMNS-ADAS Git repository at ITER will provide data files that are not yet open-source, but available through IMAS Access Request.
 - The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
-- All codes are installed and compiled at once, took ~30 mins for the structured codes and ~1 hour for the Wide Grids code.
+- The listed codes are installed and compiled at once, took ~30 mins for both the structured and the unstructured (Wide Grids) codes.
   - Codes are compiled using environments and libraries from the CSS installations, but GKS, GR, and MSCL, since MSCL is recommended to be installed as v.1.2.5 compiled with the same compiler as the SOLPS-ITER code components.
-  - The listed codes do not have the SOLPS-ITER and Eirene manuals in the `$SOLPSTOP/doc` folder
+  - SOLPS-ITER and Eirene manuals are not installed in the `$SOLPSTOP/doc` folder.
 
 ## Why central installation?
+Central installation enables users to create meshes, etc. under `${SOLPSTOP}/modules/.../${DEVICE}/${USER}` instead of `${SOLPSTOP}/modules/.../${DEVICE}` for the scripts such as `dg`, `carre`, `carre2`, and `triang`. 
+The `solps-iter` Linux group on Omega is necessary to achieve the appropriate permissions for each `${DEVICE}` subdirectory.
+SOLPS-ITER code provides the script `add_central_device` to avoid permission issues when the first user creates a `${DEVICE}` directory. You may ask KyuBeen (kwonk@fusion.gat.com) to create the appropriate `${DEVICE}` directory if needed.
+Please refer to Section 1.6 "Using a central installation" in the SOLPS-ITER User Manual for details.
+
+Loading SOLPS-ITER environment using a central installation will: 
+- Specify a run directory `${SOLPSWORK}` for each user
+  - `${SOLPSWORK}=/fusion/projects/solps-results/${USER}` by default
+  - `${SOLPSWORK}=${SOLPS_USER_DIR}` if each user had set `${SOLPS_USER_DIR}`
+- Create a file `SOLPSTOP` which contains the value for `${SOLPSTOP}`
+- Source `${SOLPSWORK}/setup.csh.local` if it exists
 
 # How to start
 ## Requirements
 1. Request to be added to the `solps-iter` Linux group on Omega.
-Central SOLPS installation requires users to have their own  
-If you want to set your own SOLPS run folder `${SOLPS_USER_DIR}`, which will be your `${SOLPSWORK}`
-- The default SOLPS-ITER run folder `${SOLPS_USER_DIR}` is set to `/fusion/projects/solps-results/${USER}`.
+2. Create your own directory at `/fusion/projects/solps-results/` if it doesn't exist
 ```tcsh
-
+mkdir /fusion/projects/solps-results/${USER}
+```
+3. (Optional) If you set `${SOLPS_USER_DIR}`, your run directory `${SOLPSWORK}` will be `${SOLPS_USER_DIR}` instead of `/fusion/projects/solps-results/${USER}`.
+```tcsh
+vim ~/.tcshrc
 setenv SOLPS_USER_DIR ${ANYWHERE_YOU_WANT_TO_RUN_SOLPS}
 ```
 
-
 ## SOLPS-ITER v.3.0.10 master
-1. Load the public v.3.0.10 distribution on Omega
+Load the public SOLPS-ITER v.3.0.10 environment from your desired directory for `${SOLPSWORK}`
 ```tcsh
-cd ${SOLPS_USER_DIR}
 tcsh
+cd /fusion/projects/solps-results/${USER}  # Or, cd ${SOLPS_USER_DIR} if it exists.
 source /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.0.10_apr2026/setup.csh
 ```
 This will:
-- Unload all modules and load modules for SOLPS-ITER code
+- `module purge` and load modules for SOLPS-ITER code
 - Set and confirm DEVICE: `echo "Current DEVICE is: ${DEVICE}"`
 
 ### Getting a case restarted with v.3.0.10
@@ -56,12 +68,15 @@ Please refer to [SOLPS-ITER v. 3.0.10 Release Notes](https://confluence.iter.org
 - To take advantage of the new NetCDF quantities that can now be saved in b2time.nc and associated files, the older files should not be carried over (otherwise only the previously defined quantities will be saved), or the time history should be reset by giving the b2mndr_stim switch in b2mn.dat a positive or zero value.
 
 ## SOLPS-ITER v.3.2.1 Wide Grids
-1. Load the public v.3.2.1 distribution on Omega
+Load the public SOLPS-ITER v.3.2.1 environment from your desired directory for `${SOLPSWORK}`
 ```tcsh
 tcsh
-cd /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.2.1_WG_apr2026
-source setup.csh
+cd /fusion/projects/solps-results/${USER}  # Or, cd ${SOLPS_USER_DIR} if it exists.
+source /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.2.1_WG_apr2026/setup.csh
 ```
+This will:
+- `module purge` and load modules for SOLPS-ITER code
+- Set and confirm DEVICE: `echo "Current DEVICE is: ${DEVICE}"`
 
 ## CSS installation: SOLPS-ITER v.3.0.8
 Please note that Omega has the `solps_iter` module set up by the CSS team. 
@@ -74,7 +89,3 @@ module load solps_iter
 
 # References and Useful links
 - Repository: [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER)
-
-
-
-
