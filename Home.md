@@ -14,12 +14,14 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
 - The SOLPS-ITER code package is now distributed via [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER), rather than the [SOLPS-ITER GIT](https://git.iter.org/projects/BND/repos/solps-iter) repository.
   - The new 3.0.10 master and 3.1.2 versions were released with the first open-source distribution on April 3, 2026.
   - The new 3.2.1 Wide Grids code version was released with the first open-source distribution on April 27, 2026.
+    - The [GOAT](https://github.com/TME-TFE/goat) (Grid Optimization and Adaptation Toolbox) program v.1.0.0-beta, which can be used to build meshes for the Wide Grids code version, was released with the first open-source distribution on June 15th, 2026.
   - The new code versions contain lots of bug fixes, new documentation, updates to the SOLPS-ITER Manual and configuration files, code clean-up, and output clarification/prettifying improvements, as reported/requested since the last release of the 3.0.9e and 3.1.1e versions.
-- Please note that only the AMNS-ADAS Git repository at ITER will provide data files that are not yet open-source, but available through IMAS Access Request.
-- The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
 - The listed codes are installed and compiled at once, took ~30 mins for both the structured and the unstructured (Wide Grids) codes.
   - Codes are compiled using environments and libraries from the CSS installations, but GKS, GR, and MSCL, since MSCL is recommended to be installed as v.1.2.5 compiled with the same compiler as the SOLPS-ITER code components.
   - SOLPS-ITER and Eirene manuals are not installed in the `$SOLPSTOP/doc` folder.
+- Please note that only the AMNS-ADAS Git repository at ITER will provide data files that are not yet open-source, but available through IMAS Access Request.
+- The ITER Organization does not provide support to open-source users, but they are welcome to report any issues they encounter and/or to start discussions about desired features at the respective locations on the [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER) server.
+- The minutes of the previous Forums are all archived ​on the [SOLPS-ITER MS Teams page](https://iterorganization.sharepoint.com/:f:/r/sites/SOLPS-ITER/Shared%20Documents/General/SOLPS-ITER/SOLPS-ITER%20User%20Forums?csf=1&web=1&e=NVSura)
 
 ## Why central installation?
 Central installation enables users to create meshes, etc. under `${SOLPSTOP}/modules/.../${DEVICE}/${USER}` instead of `${SOLPSTOP}/modules/.../${DEVICE}` for the scripts such as `dg`, `carre`, `carre2`, and `triang`. 
@@ -35,9 +37,9 @@ Loading SOLPS-ITER environment using a central installation will:
 - Source `${SOLPSWORK}/setup.csh.local` if it exists
 
 # How to start
-## Requirements
+## Prerequistes
 1. Request to be added to the `solps-iter` Linux group on Omega.
-2. Create your own directory at `/fusion/projects/solps-results/` if it doesn't exist
+2. Create your own directory `/fusion/projects/solps-results/${USER}` if it doesn't exist
 ```tcsh
 mkdir /fusion/projects/solps-results/${USER}
 ```
@@ -47,16 +49,20 @@ vim ~/.tcshrc
 setenv SOLPS_USER_DIR ${ANYWHERE_YOU_WANT_TO_RUN_SOLPS}
 ```
 
-## SOLPS-ITER v.3.0.10 master
+## Load SOLPS-ITER environment
 Load the public SOLPS-ITER v.3.0.10 environment from your desired directory for `${SOLPSWORK}`
 ```tcsh
 tcsh
 cd /fusion/projects/solps-results/${USER}  # Or, cd ${SOLPS_USER_DIR} if it exists.
+# SOLPS-ITER v.3.0.10 master
 source /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.0.10_apr2026/setup.csh
+# SOLPS-ITER v.3.2.1 Wide Grids
+source /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.2.1_WG_apr2026/setup.csh
 ```
 This will:
 - `module purge` and load modules for SOLPS-ITER code
-- Set and confirm DEVICE: `echo "Current DEVICE is: ${DEVICE}"`
+- Set the environment variable ${DEVICE} and print it out: `echo "Current DEVICE is: ${DEVICE}"`
+
 
 ### Getting a case restarted with v.3.0.10
 Because of the various code changes and bug fixes implemented in this new version, users should expect some slight changes to their solutions.
@@ -67,16 +73,6 @@ Please refer to [SOLPS-ITER v. 3.0.10 Release Notes](https://confluence.iter.org
 - If you were previously using NetCDF3, you may not be able to append to your older *.nc files and would then need to delete/rename them.
 - To take advantage of the new NetCDF quantities that can now be saved in b2time.nc and associated files, the older files should not be carried over (otherwise only the previously defined quantities will be saved), or the time history should be reset by giving the b2mndr_stim switch in b2mn.dat a positive or zero value.
 
-## SOLPS-ITER v.3.2.1 Wide Grids
-Load the public SOLPS-ITER v.3.2.1 environment from your desired directory for `${SOLPSWORK}`
-```tcsh
-tcsh
-cd /fusion/projects/solps-results/${USER}  # Or, cd ${SOLPS_USER_DIR} if it exists.
-source /fusion/projects/codes/solps/SOLPS-ITER/public_code/solps-iter_3.2.1_WG_apr2026/setup.csh
-```
-This will:
-- `module purge` and load modules for SOLPS-ITER code
-- Set and confirm DEVICE: `echo "Current DEVICE is: ${DEVICE}"`
 
 ## CSS installation: SOLPS-ITER v.3.0.8
 Please note that Omega has the `solps_iter` module set up by the CSS team. 
@@ -88,4 +84,5 @@ module load solps_iter
 ```
 
 # References and Useful links
-- Repository: [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER)
+- [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER)
+- [SOLPS-ITER Confluence](https://confluence.iter.org/spaces/IMP/pages/178135134/SOLPS-ITER)
