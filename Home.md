@@ -83,6 +83,10 @@ module purge
 module load solps_iter
 ```
 
+## GOAT
+We should not expect that everything will fully work out of the box since the current GOAT is still a beta version, but it already seems well advanced.
+
+
 # References and Useful links
 - [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER)
 - [SOLPS-ITER Confluence](https://confluence.iter.org/spaces/IMP/pages/178135134/SOLPS-ITER)
