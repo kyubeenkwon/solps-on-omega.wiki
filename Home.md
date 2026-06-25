@@ -73,6 +73,9 @@ Please refer to [SOLPS-ITER v. 3.0.10 Release Notes](https://confluence.iter.org
 - If you were previously using NetCDF3, you may not be able to append to your older *.nc files and would then need to delete/rename them.
 - To take advantage of the new NetCDF quantities that can now be saved in b2time.nc and associated files, the older files should not be carried over (otherwise only the previously defined quantities will be saved), or the time history should be reset by giving the b2mndr_stim switch in b2mn.dat a positive or zero value.
 
+### Getting a case restarted with v.3.2.1 Wide Grids
+It has been reported that continuing an existing SOLPS-ITER 3.0.x run with the Wide Grids code, if still using the same grid, is often unsuccessful.
+
 
 ## CSS installation: SOLPS-ITER v.3.0.8
 Please note that Omega has the `solps_iter` module set up by the CSS team. 
