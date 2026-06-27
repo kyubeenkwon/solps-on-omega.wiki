@@ -6,10 +6,10 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
 | Code | Source | Branch | Status (Compiled date) | Notes |
 |-------|-------|-------|-------|-------|
 | solps-iter_3.0.9_aug2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | master | ✅ (2026-05-19) | The last 3.0.9 master version |
-| **solps-iter_3.0.10_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-05-18) | Latest structured code (5-point stencil) - The reference code version |
-| solps-iter_3.1.2_apr2026 | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | release/3.1.2 | ✅ (2026-05-19) | Latest structured code (9-point stencil) - Work-in-progress |
+| **solps-iter_3.0.10_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-06-26) | Latest structured code (5-point stencil) - The reference code version |
+| solps-iter_3.1.2_apr2026 | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | release/3.1.2 | ✅ (2026-06-26) | Latest structured code (9-point stencil) - Work-in-progress |
 | solps-iter_wg_workflow_nov2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | feature/wg_workflow | ✅ (2026-05-19) | Outdated but stable branch until it is superseded by the 3.2.1 release |
-| **solps-iter_3.2.1_WG_apr2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-05-17) | Latest Wide Grids code |
+| **solps-iter_3.2.1_WG_jun2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-06-26) | Latest Wide Grids code |
 
 - The SOLPS-ITER code package is now distributed via [SOLPS-ITER GitHub](https://github.com/iterorganization/SOLPS-ITER), rather than the [SOLPS-ITER GIT](https://git.iter.org/projects/BND/repos/solps-iter) repository.
   - The new 3.0.10 master and 3.1.2 versions were released with the first open-source distribution on April 3, 2026.
