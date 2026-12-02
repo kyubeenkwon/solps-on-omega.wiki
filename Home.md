@@ -8,7 +8,7 @@ SOLPS-ITER codes using a central installation in `/fusion/projects/codes/solps/S
 |-------|-------|-------|-------|-------|
 | solps-iter_3.0.9_aug2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | master | ✅ (2026-05-19) | The last 3.0.9 master version |
 | solps-iter_3.0.10_apr2026 | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-06-26) | The original 3.0.10 release of the structured code (5-point stencil, the reference code version) |
-| **solps-iter_3.0.10a_aug2026** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-09-01) | Latest structured code (5-point stencil) |
+| **solps-iter_3.0.10_master** | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | master | ✅ (2026-12-02) | Latest structured code (5-point stencil) with `DEF_NYD=42`, `DEF_NADD=12` |
 | solps-iter_3.1.2_apr2026 | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/master) | release/3.1.2 | ✅ (2026-06-26) | Latest structured code (9-point stencil) - Work-in-progress |
 | solps-iter_wg_workflow_nov2025 | [GIT](https://git.iter.org/projects/BND/repos/solps-iter) | feature/wg_workflow | ✅ (2026-05-19) | Outdated but stable branch until it is superseded by the 3.2.1 release |
 | solps-iter_3.2.1_WG_release | [GitHub](https://github.com/iterorganization/SOLPS-ITER/tree/feature/wg-release) | feature/wg-release | ✅ (2026-07-16) | The original 3.2.1 release of the Wide Grids code |
